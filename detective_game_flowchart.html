@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detective Game - Complete Flowchart</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.8em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .flowchart-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .info-box h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .nav {
+            position: sticky;
+            top: 0;
+            background: #2c3e50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Detective Game - Complete Flowchart</h1>
+        <p class="subtitle">C++ Text-Based Mystery Game - Full System Flow</p>
+        
+        <div class="nav">
+            <a href="#main-flow">Main Flow</a>
+            <a href="#move">Move</a>
+            <a href="#search">Search</a>
+            <a href="#talk">Talk</a>
+            <a href="#accuse">Accuse</a>
+            <a href="#variables">Variables</a>
+            <a href="#solution">Solution</a>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 Game Overview</h3>
+            <p><strong>Objective:</strong> Find and accuse the killer (Cook) with proof (Bag of Cash)</p>
+            <p><strong>Starting Energy:</strong> 10 points</p>
+            <p><strong>Energy Cost:</strong> Each action (move, search, talk, accuse) costs 1 energy</p>
+            <p><strong>Win Condition:</strong> Accuse the Cook with the Bag of Cash as proof</p>
+            <p><strong>Lose Conditions:</strong> Run out of energy, accuse wrong person, or accuse without proof</p>
+        </div>
+
+        <div class="flowchart-section" id="main-flow">
+            <h2>1. Main Game Flow</h2>
+            <p>This shows the overall game loop from start to finish.</p>
+            <div class="mermaid">
+flowchart TD
+    Start([START GAME]) --> Init[Initialize Variables<br/>player_energy = 10<br/>case_solved = false<br/>current_location = office]
+    Init --> ShowIntro[Show Introduction Story]
+    ShowIntro --> GameLoop{Game Loop<br/>player_energy > 0<br/>AND<br/>!case_solved?}
+    
+    GameLoop -->|Yes| ShowLoc[Show Current Location]
+    ShowLoc --> ShowEnergy[Display Energy Level]
+    ShowEnergy --> GetInput[Get Player Input:<br/>move/search/talk/accuse]
+    GetInput --> HandleInput{Handle Input}
+    
+    HandleInput -->|move| HandleMove[Handle Move Function]
+    HandleInput -->|search| HandleSearch[Handle Search Function]
+    HandleInput -->|talk| HandleTalk[Handle Talk Function]
+    HandleInput -->|accuse| HandleAccuse[Handle Accuse Function]
+    HandleInput -->|invalid| InvalidCmd[Display Invalid Command]
+    
+    HandleMove --> Separator1[Print Separator Line]
+    HandleSearch --> Separator1
+    HandleTalk --> Separator1
+    HandleAccuse --> Separator1
+    InvalidCmd --> Separator1
+    
+    Separator1 --> GameLoop
+    
+    GameLoop -->|No| CheckWin{case_solved<br/>== true?}
+    CheckWin -->|Yes| WinMsg[Display: Case Solved!<br/>Well done, detective!]
+    CheckWin -->|No| LoseMsg[Display: Energy depleted<br/>or case lost.<br/>GAME OVER]
+    
+    WinMsg --> End([END GAME])
+    LoseMsg --> End
+            </div>
+        </div>
+
+        <div class="flowchart-section" id="move">
+            <h2>2. Handle Move Function</h2>
+            <p>Controls player movement between rooms. Each room has specific connections.</p>
+            <div class="mermaid">
+flowchart TD
+    MoveStart([Handle Move]) --> DecEnergy1[player_energy--]
+    DecEnergy1 --> CheckLoc{current_location?}
+    
+    CheckLoc -->|office| AskHall[Ask: Go to 'hall'?]
+    AskHall --> GetChoice1[Get User Input]
+    GetChoice1 --> IsHall{input == 'hall'?}
+    IsHall -->|Yes| SetHall[current_location = hall]
+    IsHall -->|No| CantGo1[Display: You can't go there]
+    
+    CheckLoc -->|hall| AskMulti[Ask: Go to 'office',<br/>'kitchen', or 'living room'?]
+    AskMulti --> GetChoice2[Get User Input]
+    GetChoice2 --> WhichRoom{Which room?}
+    WhichRoom -->|office| SetOffice[current_location = office]
+    WhichRoom -->|kitchen| SetKitchen[current_location = kitchen]
+    WhichRoom -->|living room| SetLiving[current_location = living room]
+    WhichRoom -->|invalid| CantGo2[Display: You can't go there]
+    
+    CheckLoc -->|kitchen OR<br/>living room| AskHall2[Ask: Go to 'hall'?]
+    AskHall2 --> GetChoice3[Get User Input]
+    GetChoice3 --> IsHall2{input == 'hall'?}
+    IsHall2 -->|Yes| SetHall2[current_location = hall]
+    IsHall2 -->|No| CantGo3[Display: You can't go there]
+    
+    SetHall --> MoveEnd([Return])
+    CantGo1 --> MoveEnd
+    SetOffice --> MoveEnd
+    SetKitchen --> MoveEnd
+    SetLiving --> MoveEnd
+    CantGo2 --> MoveEnd
+    SetHall2 --> MoveEnd
+    CantGo3 --> MoveEnd
+            </div>
+        </div>
+
+        <div class="flowchart-section" id="search">
+            <h2>3. Handle Search Function</h2>
+            <p>Allows player to search for clues in different rooms. The Kitchen has a 50% random chance to find the crucial Bag of Cash.</p>
+            <div class="mermaid">
+flowchart TD
+    SearchStart([Handle Search]) --> DecEnergy2[player_energy--]
+    DecEnergy2 --> CheckLoc2{current_location?}
+    
+    CheckLoc2 -->|office| SearchOffice[Search the Office]
+    SearchOffice --> FoundLetter{found_torn_letter?}
+    FoundLetter -->|No| FindLetter[Display: Found 'Torn Letter'<br/>Message: '...you owe me my money...']
+    FindLetter --> SetLetter[found_torn_letter = true]
+    
+    FoundLetter -->|Yes| FoundSafe{found_empty_safe?}
+    FoundSafe -->|No| FindSafe[Display: Safe is empty!]
+    FindSafe --> SetSafe[found_empty_safe = true]
+    
+    FoundSafe -->|Yes| NoClues1[Display: No new clues]
+    
+    CheckLoc2 -->|kitchen| SearchKitchen[Search the Kitchen]
+    SearchKitchen --> AlreadyFound{found_cash_bag?}
+    AlreadyFound -->|Yes| AlreadyMsg[Display: Already found cash]
+    
+    AlreadyFound -->|No| Random{Random 50/50<br/>rand % 2 == 0?}
+    Random -->|Yes| FindCash[Display: Found 'Bag of Cash'<br/>hidden under floor!<br/>This is the main clue!]
+    FindCash --> SetCash[found_cash_bag = true]
+    Random -->|No| NothingFound[Display: Found nothing...]
+    
+    CheckLoc2 -->|other| NoClues2[Display: Nothing interesting<br/>in this room]
+    
+    SetLetter --> SearchEnd([Return])
+    SetSafe --> SearchEnd
+    NoClues1 --> SearchEnd
+    AlreadyMsg --> SearchEnd
+    SetCash --> SearchEnd
+    NothingFound --> SearchEnd
+    NoClues2 --> SearchEnd
+            </div>
+        </div>
+
+        <div class="flowchart-section" id="talk">
+            <h2>4. Handle Talk Function</h2>
+            <p>Interact with NPCs (Cook and Wife) to gather information about the case.</p>
+            <div class="mermaid">
+flowchart TD
+    TalkStart([Handle Talk]) --> DecEnergy3[player_energy--]
+    DecEnergy3 --> CheckLoc3{current_location?}
+    
+    CheckLoc3 -->|kitchen| TalkCook[Talk to the Cook]
+    TalkCook --> HasLetter{found_torn_letter?}
+    HasLetter -->|Yes| ShowLetter[Show him the 'Torn Letter']
+    ShowLetter --> CookYells[Cook yells:<br/>'I don't know what that is!<br/>Get out!']
+    
+    HasLetter -->|No| CookLies[Cook: 'I was cooking all day!<br/>I saw nothing!']
+    
+    CheckLoc3 -->|living room| TalkWife[Talk to the Wife]
+    TalkWife --> WifeInfo1[Wife: 'I heard my husband<br/>arguing with the Cook today.']
+    WifeInfo1 --> WifeInfo2[Wife: 'The Cook was very loud<br/>and angry about money!']
+    
+    CheckLoc3 -->|other| NoOne[Display: No one here to talk to]
+    
+    CookYells --> TalkEnd([Return])
+    CookLies --> TalkEnd
+    WifeInfo2 --> TalkEnd
+    NoOne --> TalkEnd
+            </div>
+        </div>
+
+        <div class="flowchart-section" id="accuse">
+            <h2>5. Handle Accuse Function</h2>
+            <p>Final accusation - player must accuse the correct person (Cook) with proof (Bag of Cash) to win.</p>
+            <div class="mermaid">
+flowchart TD
+    AccuseStart([Handle Accuse]) --> DecEnergy4[player_energy--]
+    DecEnergy4 --> ShowAccuse[Display: FINAL ACCUSATION]
+    ShowAccuse --> AskWho[Ask: Who is the killer?<br/>'cook' or 'wife'?]
+    AskWho --> GetWho[Get User Input]
+    GetWho --> CheckCulprit{input == CULPRIT<br/>cook?}
+    
+    CheckCulprit -->|Yes| CorrectPerson[Display: You accused the cook.<br/>You are correct!]
+    CorrectPerson --> HasProof{found_cash_bag<br/>== true?}
+    
+    HasProof -->|Yes| WinCase[Display: You found the<br/>stolen 'Bag of Cash' as proof!<br/>Congratulations!]
+    WinCase --> SetSolved[case_solved = true]
+    
+    HasProof -->|No| NoProof[Display: You have NO PROOF.<br/>You needed to find<br/>the stolen cash first!<br/>GAME OVER]
+    NoProof --> EndGame1[player_energy = 0]
+    
+    CheckCulprit -->|No| WrongPerson[Display: You accused {who}.<br/>They are innocent!<br/>The real killer got away.<br/>GAME OVER]
+    WrongPerson --> EndGame2[player_energy = 0]
+    
+    SetSolved --> AccuseEnd([Return])
+    EndGame1 --> AccuseEnd
+    EndGame2 --> AccuseEnd
+            </div>
+        </div>
+
+        <div class="flowchart-section" id="variables">
+            <h2>6. Game State Variables & Location Map</h2>
+            
+            <h3>Global Variables</h3>
+            <table>
+                <tr>
+                    <th>Variable</th>
+                    <th>Initial Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>player_energy</td>
+                    <td>10</td>
+                    <td>Player's remaining energy. Each action costs 1 energy.</td>
+                </tr>
+                <tr>
+                    <td>case_solved</td>
+                    <td>false</td>
+                    <td>Set to true when player wins the game.</td>
+                </tr>
+                <tr>
+                    <td>current_location</td>
+                    <td>"office"</td>
+                    <td>Player's current room location.</td>
+                </tr>
+                <tr>
+                    <td>found_torn_letter</td>
+                    <td>false</td>
+                    <td>Clue found in Office (1st search).</td>
+                </tr>
+                <tr>
+                    <td>found_empty_safe</td>
+                    <td>false</td>
+                    <td>Clue found in Office (2nd search).</td>
+                </tr>
+                <tr>
+                    <td>found_cash_bag</td>
+                    <td>false</td>
+                    <td>CRITICAL: Main clue found in Kitchen (50% chance). Required to win!</td>
+                </tr>
+            </table>
+
+            <h3>Constants</h3>
+            <table>
+                <tr>
+                    <th>Constant</th>
+                    <th>Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>CULPRIT</td>
+                    <td>"cook"</td>
+                    <td>The correct answer for the accusation.</td>
+                </tr>
+                <tr>
+                    <td>KEY_CLUE</td>
+                    <td>"Bag of Cash"</td>
+                    <td>The proof needed to win the case.</td>
+                </tr>
+            </table>
+
+            <h3>Location Map</h3>
+            <div class="mermaid">
+graph TD
+    Office[Office<br/>Start Location<br/>Clues: Torn Letter, Empty Safe]
+    Hall[Hall<br/>Central Hub]
+    Kitchen[Kitchen<br/>NPC: Cook<br/>Clue: Bag of Cash 50%]
+    Living[Living Room<br/>NPC: Wife<br/>Info: Cook argument]
+    
+    Office <-->|move| Hall
+    Hall <-->|move| Kitchen
+    Hall <-->|move| Living
+            </div>
+
+            <h3>Energy Cost Table</h3>
+            <table>
+                <tr>
+                    <th>Action</th>
+                    <th>Energy Cost</th>
+                </tr>
+                <tr>
+                    <td>Move</td>
+                    <td>-1</td>
+                </tr>
+                <tr>
+                    <td>Search</td>
+                    <td>-1</td>
+                </tr>
+                <tr>
+                    <td>Talk</td>
+                    <td>-1</td>
+                </tr>
+                <tr>
+                    <td>Accuse</td>
+                    <td>-1</td>
+                </tr>
+                <tr>
+                    <td>Invalid Command</td>
+                    <td>0</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="flowchart-section" id="solution">
+            <h2>7. Win/Lose Conditions</h2>
+            <div class="mermaid">
+flowchart TD
+    Win[WIN CONDITION] --> Cond1[Accuse the correct person: COOK]
+    Cond1 --> Cond2[Have the proof: found_cash_bag = true]
+    Cond2 --> Cond3[Set case_solved = true]
+    
+    Lose[LOSE CONDITIONS] --> L1[Accuse wrong person: WIFE]
+    Lose --> L2[Accuse COOK without proof<br/>found_cash_bag = false]
+    Lose --> L3[Run out of energy<br/>player_energy <= 0]
+            </div>
+
+            <h3>Optimal Solution Path</h3>
+            <p>This is one efficient way to solve the game:</p>
+            <div class="mermaid">
+flowchart LR
+    Start([Start in Office<br/>Energy: 10]) --> S1[Search Office<br/>Find Torn Letter<br/>Energy: 9]
+    S1 --> M1[Move to Hall<br/>Energy: 8]
+    M1 --> M2[Move to Living Room<br/>Energy: 7]
+    M2 --> T1[Talk to Wife<br/>Learn about Cook<br/>Energy: 6]
+    T1 --> M3[Move to Hall<br/>Energy: 5]
+    M3 --> M4[Move to Kitchen<br/>Energy: 4]
+    M4 --> S2[Search Kitchen<br/>Try to find Bag of Cash<br/>Energy: 3]
+    S2 --> Check{Found Cash?}
+    Check -->|No 50%| S3[Search Again<br/>Energy: 2]
+    Check -->|Yes 50%| A1[Accuse Cook<br/>Energy: 2+]
+    S3 --> Check2{Found Cash?}
+    Check2 -->|Yes| A1
+    Check2 -->|No| S4[Keep Searching<br/>Energy: 1]
+    S4 --> A1
+    A1 --> Win([🎉 WIN!])
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Strategy Tips</h3>
+                <ul>
+                    <li><strong>Priority 1:</strong> Find the Bag of Cash in the Kitchen (required to win)</li>
+                    <li><strong>Priority 2:</strong> Talk to the Wife to learn about the Cook's motive</li>
+                    <li><strong>Priority 3:</strong> Find the Torn Letter for additional evidence</li>
+                    <li><strong>Energy Management:</strong> You have 10 energy. Minimum actions needed: ~6-8 (depending on luck)</li>
+                    <li><strong>Random Element:</strong> Kitchen search has 50% chance - may need multiple attempts</li>
+                    <li><strong>Don't Accuse Early:</strong> Make sure you have the Bag of Cash before accusing!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; padding: 20px; background: #ecf0f1; border-radius: 10px;">
+            <h3>🎮 Game Summary</h3>
+            <p><strong>Genre:</strong> Text-Based Mystery/Detective Game</p>
+            <p><strong>Language:</strong> C++</p>
+            <p><strong>Difficulty:</strong> Medium (Random element in finding key clue)</p>
+            <p><strong>Estimated Playtime:</strong> 5-10 minutes</p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
